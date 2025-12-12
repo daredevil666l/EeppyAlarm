@@ -1,0 +1,48 @@
+{
+    "manifest_version": 3,
+    "name": "Cozy Night Shift Monitor",
+    "version": "1.0",
+    "description": "A cozy activity monitor that wakes you up gently if you fall asleep.",
+    "permissions": [
+        "storage",
+        "alarms",
+        "scripting",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "src/monitor.js"
+            ],
+            "css": [
+                "src/overlay.css"
+            ],
+            "run_at": "document_start"
+        }
+    ],
+    "action": {
+        "default_popup": "options/options.html",
+        "default_title": "Cozy Settings"
+    },
+    "options_ui": {
+        "page": "options/options.html",
+        "open_in_tab": true
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}

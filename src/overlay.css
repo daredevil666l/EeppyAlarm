@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+#cozy-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483647;
+  /* Max z-index */
+  background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 100%);
+  /* Day Sky */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Quicksand', sans-serif;
+  color: #5c4b38;
+  opacity: 0;
+  animation: fadeIn 1s ease-out forwards;
+  pointer-events: auto;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.cozy-container {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Background Animation Elements */
+.sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sun {
+  position: absolute;
+  top: 10%;
+  right: 15%;
+  width: 120px;
+  height: 120px;
+  background: #FDB813;
+  border-radius: 50%;
+  box-shadow: 0 0 60px rgba(253, 184, 19, 0.6);
+  animation: float 6s ease-in-out infinite;
+}
+
+.clouds_one,
+.clouds_two,
+.clouds_three {
+  position: absolute;
+  background: #fff;
+  border-radius: 50px;
+  opacity: 0.8;
+  animation: drift 30s linear infinite;
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.clouds_one {
+  width: 200px;
+  height: 60px;
+  top: 20%;
+  left: -200px;
+  animation-duration: 45s;
+}
+
+.clouds_one::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  border-radius: 50%;
+  top: -40px;
+  left: 40px;
+}
+
+.clouds_two {
+  width: 300px;
+  height: 80px;
+  bottom: 20%;
+  right: -300px;
+  animation-duration: 60s;
+  animation-direction: reverse;
+}
+
+.clouds_two::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: #fff;
+  border-radius: 50%;
+  top: -50px;
+  left: 80px;
+}
+
+.clouds_two::before {
+  content: '';
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: #fff;
+  border-radius: 50%;
+  top: -30px;
+  left: 180px;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-10%);
+  }
+
+  to {
+    transform: translateX(110vw);
+  }
+}
+
+/* Content - Speech Bubble Style */
+.message-container {
+  position: relative;
+  z-index: 20;
+  background: #fff;
+  padding: 50px;
+  border-radius: 40px;
+  box-shadow:
+    0 20px 0 rgba(0, 0, 0, 0.1),
+    0 10px 30px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  transform: translateY(20px);
+  animation: bouncePopup 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 0.3s;
+  opacity: 0;
+  border: 5px solid #fff;
+  outline: 5px dashed #ffa502;
+  /* Sunny orange outline */
+}
+
+/* Speech bubble tail */
+.message-container::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  margin-left: -30px;
+  border-width: 30px 30px 0;
+  border-style: solid;
+  border-color: #fff transparent;
+  display: block;
+  width: 0;
+  z-index: 1;
+}
+
+@keyframes bouncePopup {
+  from {
+    transform: scale(0.5) translateY(50px);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #ffa502;
+  text-shadow: 2px 2px 0 #fff8e1;
+}
+
+p {
+  font-size: 1.2rem;
+  color: #8c7b66;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+#cozy-wake-btn {
+  background: #94dcb4;
+  /* Mint green */
+  color: #fff;
+  border: none;
+  padding: 15px 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.1s;
+  box-shadow: 0 6px 0 #5aabb3;
+}
+
+#cozy-wake-btn:hover {
+  transform: translateY(-2px);
+}
+
+#cozy-wake-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 #5aabb3;
+}
